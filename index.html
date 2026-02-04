@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" ng-app="app">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard de Ventas</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn3.devexpress.com/jslib/23.1.6/css/dx.light.css"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body ng-controller="MainController">
+
+    <div class="container">
+
+      <header class="page-header">
+        <h1>Dashboard de Ventas</h1>
+        <p class="subtitle">Gestión y análisis de vendedores</p>
+      </header>
+
+      <section class="card">
+        <h2>Listado de Vendedores</h2>
+        <div id="gridContainer" dx-data-grid="gridOptions"></div>
+      </section>
+
+      <section class="card">
+        <h2>Ventas por Vendedor</h2>
+        <div id="chartContainer" dx-chart="chartOptions"></div>
+      </section>
+
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- AngularJS 1.5 -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.11/angular.min.js"></script>
+
+    <!-- DevExtreme -->
+    <script src="https://cdn3.devexpress.com/jslib/23.1.6/js/dx.all.js"></script>
+    <script src="https://cdn3.devexpress.com/jslib/23.1.6/js/dx.angular.js"></script>
+
+    <!-- App -->
+    <script src="js/app.js"></script>
+    <script src="js/services/data.service.js"></script>
+    <script src="js/controllers/main.controller.js"></script>
+
+  </body>
+</html>

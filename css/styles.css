@@ -1,0 +1,114 @@
+/* =========================
+VARIABLES
+========================= */
+:root {
+    --primary-color: #1e293b;
+    --secondary-color: #475569;
+    --accent-color: #16a34a;
+
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+
+    --font-base: 14px;
+    --radius: 8px;
+}
+
+/* =========================
+RESET / BASE
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: var(--font-base);
+    background-color: var(--bg-color);
+    color: #0f172a;
+}
+
+/* =========================
+LAYOUT
+========================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 28px;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: var(--secondary-color);
+    font-size: 15px;
+}
+
+/* =========================
+CARDS
+========================= */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--secondary-color);
+    font-size: 18px;
+}
+
+/* =========================
+DATAGRID
+========================= */
+.dx-datagrid {
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.dx-datagrid-headers .dx-header-row {
+    background-color: var(--primary-color);
+    
+}
+.dx-datagrid-headers .dx-header-row .dx-datagrid-text-content {
+    text-align: center;
+    color: white;
+    font-weight: 600;
+}
+
+
+.dx-datagrid-rowsview .dx-row-alt {
+    background-color: #f1f5f9;
+}
+
+.dx-datagrid-rowsview .dx-row:hover {
+    background-color: #e2e8f0;
+    transition: background-color 0.2s ease;
+}
+
+/* =========================
+CHART
+========================= */
+#chartContainer {
+    margin-top: 16px;
+}
+
+.dx-chart {
+    height: 360px;
+}
+
+
+

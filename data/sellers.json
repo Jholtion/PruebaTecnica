@@ -1,0 +1,58 @@
+{
+    "sellers": [
+        {
+        "id": 1,
+        "name": "Juan",
+        "lastname": "Pérez",
+        "city": "Medellin",
+        "country": "Colombia",
+        "phone": "3001234567",
+        "sales": 1500000
+        },
+        {
+        "id": 2,
+        "name": "María",
+        "lastname": "Gómez",
+        "city": "Bogotá",
+        "country": "Colombia",
+        "phone": "3109876543",
+        "sales": 2000000
+        },
+        {
+        "id": 3,
+        "name": "Carlos",
+        "lastname": "Ramírez",
+        "city": "Cali",
+        "country": "Colombia",
+        "phone": "3204567890",
+        "sales": 1750000
+        },
+        {
+        "id": 4,
+        "name": "Ana",
+        "lastname": "López",
+        "city": "Barranquilla",
+        "country": "Colombia",
+        "phone": "3301230987",
+        "sales": 2200000
+        },
+        {
+        "id": 5,
+        "name": "Luis",
+        "lastname": "Martínez",
+        "city": "Cartagena",
+        "country": "Colombia",
+        "phone": "3405678901",
+        "sales": 1300000
+        },
+        {
+        "id": 6,
+        "name": "Sofía",
+        "lastname": "Rodríguez",
+        "city": "Manizales",
+        "country": "Colombia",
+        "phone": "3502345678",
+        "sales": 1800000
+        }
+    ]
+}
