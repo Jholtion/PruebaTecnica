@@ -15,12 +15,10 @@
   </head>
 
   <body ng-controller="MainController">
-
     <div class="container">
-
       <header class="page-header">
         <h1>Dashboard de Ventas</h1>
-        <p class="subtitle">Gestión y análisis de vendedores</p>
+        <p class="subtitle">Gestión y análisis</p>
       </header>
 
       <section class="card">
@@ -29,10 +27,21 @@
       </section>
 
       <section class="card">
-        <h2>Ventas por Vendedor</h2>
+        <h2>Grafico de Ventas</h2>
+        <div class="chart-controls">
+          <label for="chartType">Tipo de gráfico:</label>
+          <select
+            id="chartType"
+            ng-model="chartType"
+            ng-change="updateChartType()"
+            ng-disabled="!chartInstance"
+          >
+            <option value="bar">Barras</option>
+            <option value="line">Línea</option>
+          </select>
+        </div>
         <div id="chartContainer" dx-chart="chartOptions"></div>
       </section>
-
     </div>
 
     <!-- jQuery -->
@@ -49,6 +58,5 @@
     <script src="js/app.js"></script>
     <script src="js/services/data.service.js"></script>
     <script src="js/controllers/main.controller.js"></script>
-
   </body>
 </html>

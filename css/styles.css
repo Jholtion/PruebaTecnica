@@ -2,11 +2,11 @@
 VARIABLES
 ========================= */
 :root {
-    --primary-color: #1e293b;
+    --primary-color: #db5806;
     --secondary-color: #475569;
-    --accent-color: #16a34a;
+    --text-color: #ffffff;
 
-    --bg-color: #ffffff;
+    --bg-color: #000000;
     --card-bg: #ffffff;
 
     --font-base: 14px;
@@ -18,6 +18,7 @@ RESET / BASE
 ========================= */
 * {
     box-sizing: border-box;
+    
 }
 
 body {
@@ -39,18 +40,51 @@ LAYOUT
 
 .page-header {
     margin-bottom: 32px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .page-header h1 {
     margin: 0;
-    color: var(--primary-color);
-    font-size: 28px;
+    color: var(--text-color);
+    font-size: 45px;
+    
 }
 
 .subtitle {
     margin-top: 6px;
-    color: var(--secondary-color);
+    color: var(--text-color);
     font-size: 15px;
+}
+
+.chart-controls {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-controls label {
+    color: black;
+    font-weight: 600;
+}
+
+.chart-controls select {
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--secondary-color);
+    font-size: var(--font-base);
+    background-color: var(--card-bg);
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+}
+
+.chart-controls select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(219, 88, 6, 0.3);
 }
 
 /* =========================

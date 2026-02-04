@@ -4,14 +4,14 @@
     angular
         .module("app")
         .controller("MainController", function ($scope, DataService, $timeout) {
-            
             $scope.sellers = [];
             $scope.chartData = [];
             $scope.gridInstance = null;
+            $scope.chartType = "bar";
+            $scope.chartInstance = null;
 
-            
             // Configuración del DataGrid
-            
+
             $scope.gridOptions = {
                 selection: {
                     mode: "single",
@@ -59,16 +59,17 @@
                 ],
             };
 
-            
             // Configuración del Chart
-            
+
             $scope.chartOptions = {
+                onInitialized: function (e) {
+                    $scope.chartInstance = e.component;
+                },
                 bindingOptions: {
                     dataSource: "chartData",
                 },
 
                 title: "Ventas por vendedor",
-                rotated: true,
 
                 valueAxis: {
                     title: "Ventas",
@@ -76,9 +77,10 @@
 
                 series: [
                     {
-                        type: "bar",
+                        type: $scope.chartType || "bar",
                         argumentField: "name",
                         valueField: "sales",
+                        color: "#c8c930",
                     },
                 ],
 
@@ -96,21 +98,20 @@
                 },
             };
 
-            
             // Carga de datos
-            
-            DataService.getSellers().then(function (response) {
 
-                $scope.sellers.push(...response.data.sellers);
+            DataService.getSellers()
+                .then(function (response) {
+                    $scope.sellers.push(...response.data.sellers);
 
-                $timeout(syncChartWithGrid);
-            }).catch(function (error) {
-                console.error("Error al cargar los datos: ", error);
-            });
+                    $timeout(syncChartWithGrid);
+                })
+                .catch(function (error) {
+                    console.error("Error al cargar los datos: ", error);
+                });
 
-            
             // Sincronización Chart - Grid
-            
+
             function syncChartWithGrid() {
                 if (!$scope.gridInstance) return;
                 const visibleRows = $scope.gridInstance
@@ -120,9 +121,9 @@
                 $scope.chartData.length = 0;
                 Array.prototype.push.apply($scope.chartData, visibleRows);
             }
-            
+
             // Resaltar vendedor en Grid
-        
+
             function highlightSellerInGrid(name) {
                 if (!$scope.gridInstance) return;
                 $scope.gridInstance.clearSelection();
@@ -133,6 +134,14 @@
                     }
                 });
             }
-        });
+            // Escoger tipo de grafica
 
+            $scope.updateChartType = function () {
+                if (!$scope.chartInstance) {
+                    console.warn("Chart aún no está inicializado");
+                    return;
+                }
+                $scope.chartInstance.option("series[0].type", $scope.chartType);
+            };
+        });
 })();
